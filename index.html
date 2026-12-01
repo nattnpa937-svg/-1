@@ -1,0 +1,270 @@
+
+
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ทอรัก สตูดิโอ (Torak Studio) — ผ้ามินิมอลพาสเทล</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@300;400;500;600&family=Prompt:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css?v=9" />
+</head>
+<body>
+  <div class="shipping-banner" id="shippingBanner">
+    <span>สั่งซื้อผ้าครบ 1,200 บาท ส่งฟรีทั่วไทย</span>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand">
+        <span class="brand-mark"></span>
+        <div class="brand-text">
+          <span class="brand-th">ทอรัก สตูดิโอ</span>
+          <span class="brand-en">TORAK STUDIO</span>
+        </div>
+      </a>
+
+      <nav class="main-nav">
+        <a href="#fabrics">คอลเลกชันผ้า</a>
+        <a href="#calculator">คำนวณเมตรผ้า</a>
+        <a href="#care-guide">การดูแลผ้า</a>
+      </nav>
+
+      <button class="cart-trigger" id="openCartBtn" type="button" aria-label="เปิดตะกร้าสินค้า">
+        <span>ตะกร้าผ้า</span>
+        <span class="cart-badge" id="cartCount">0</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <span class="eyebrow">MINIMAL PASTEL FABRIC STUDIO</span>
+          <h1>คัดสรรเนื้อผ้าละมุน<br />สำหรับทุกชิ้นงานแฮนด์เมด</h1>
+          <p>
+            ผ้าลินิน ฝ้ายมัสลิน และผ้าพิมพ์ลายโทนพาสเทลอบอุ่น เลือกสีตัวอย่างได้ทันที
+            คำนวณความยาวเป็นเมตรแม่นยำ และตัดแบ่งส่งตรงถึงหน้าบ้านคุณ
+          </p>
+          <div class="hero-actions">
+            <a href="#fabrics" class="btn btn-primary">เลือกดูเนื้อผ้า</a>
+            <a href="#calculator" class="btn btn-ghost">คำนวณความยาวผ้า</a>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="hero-card">
+            <div class="hero-swatch" id="heroSwatch"></div>
+            <div class="hero-card-meta">
+              <strong id="heroFabricTitle">ผ้าลินินญี่ปุ่นโทนอบอุ่น</strong>
+              <span id="heroFabricSub">หน้ากว้าง 145 ซม. • 195 บาท / เมตร</span>
+            </div>
+            <div class="hero-mini-swatches" id="heroSwatches"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="fabrics">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">FABRIC CATALOG</span>
+            <h2>เนื้อผ้าแนะนำประจำสตูดิโอ</h2>
+          </div>
+          <div class="filter-group" id="categoryFilters">
+            <button class="filter-btn active" data-category="all" type="button">ทั้งหมด</button>
+            <button class="filter-btn" data-category="linen" type="button">ลินิน &amp; มัสลิน</button>
+            <button class="filter-btn" data-category="print" type="button">ลายพิมพ์น่ารัก</button>
+            <button class="filter-btn" data-category="special" type="button">เนื้อผ้าพิเศษ</button>
+          </div>
+        </div>
+
+        <div class="fabric-grid" id="fabricGrid"></div>
+      </div>
+    </section>
+
+    <section class="section section-soft" id="calculator">
+      <div class="container calc-layout">
+        <div class="calc-info">
+          <span class="eyebrow">METER &amp; PRICE CALCULATOR</span>
+          <h2>คำนวณความยาวและราคาผ้า</h2>
+          <p>
+            เลือกชนิดผ้า เฉดสี และความยาวที่ต้องการ (หน่วยเป็นเมตร) ระบบจะคำนวณราคารวมให้อัตโนมัติ
+            และสามารถกดเพิ่มลงตะกร้าได้ทันที
+          </p>
+          <ul class="spec-list">
+            <li><strong>หน่วยการตัด:</strong> เริ่มต้น 0.5 เมตร และเพิ่มทีละ 0.5 เมตร</li>
+            <li><strong>ความกว้างหน้าผ้า:</strong> มาตรฐาน 112 – 150 ซม. แจ้งชัดทุกรายการ</li>
+            <li><strong>โปรโมชันส่งฟรี:</strong> ยอดสุทธิครบ 1,200 บาท ส่งฟรีทั่วประเทศ</li>
+          </ul>
+        </div>
+
+        <form class="calc-card" id="calculatorForm">
+          <div class="calc-preview-row">
+            <div class="calc-swatch" id="calcSwatch"></div>
+            <div>
+              <div class="calc-fabric-name" id="calcFabricName">ผ้าลินินญี่ปุ่น (Japanese Linen)</div>
+              <div class="calc-fabric-rate" id="calcFabricRate">195 บาท / เมตร • หน้ากว้าง 145 ซม.</div>
+            </div>
+          </div>
+
+          <div class="form-field">
+            <label for="calcFabricSelect">เลือกชนิดผ้า</label>
+            <select id="calcFabricSelect"></select>
+          </div>
+
+          <div class="form-field">
+            <label>เลือกเฉดสีตัวอย่าง</label>
+            <div class="swatch-row" id="calcColorSwatches"></div>
+          </div>
+
+          <div class="form-field">
+            <label for="calcMetersInput">ความยาวที่ต้องการ (เมตร)</label>
+            <div class="quick-meters" id="quickMeters">
+              <button type="button" class="meter-chip" data-meters="0.5">0.5 ม.</button>
+              <button type="button" class="meter-chip active" data-meters="1">1 ม.</button>
+              <button type="button" class="meter-chip" data-meters="2">2 ม.</button>
+              <button type="button" class="meter-chip" data-meters="3">3 ม.</button>
+            </div>
+            <input type="number" id="calcMetersInput" min="0.5" max="50" step="0.5" value="1" />
+          </div>
+
+          <div class="calc-summary">
+            <div>
+              <span>ยอดรวมโดยประมาณ</span>
+              <strong id="calcTotalPrice">195 บาท</strong>
+            </div>
+            <button type="submit" class="btn btn-primary">เพิ่มลงตะกร้า</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <section class="section" id="care-guide">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">FABRIC CARE</span>
+            <h2>วิธีดูแลรักษาเนื้อผ้าให้อยู่ทรงสวย</h2>
+          </div>
+        </div>
+        <div class="care-grid">
+          <article class="care-card">
+            <h3>01 / แช่น้ำแรกก่อนตัดเย็บ</h3>
+            <p>ผ้าฝ้ายและผ้าลินินธรรมชาติอาจหดเล็กน้อย ควรซักหรือพรมน้ำรีดก่อนตัดจริงประมาณ 2–3%</p>
+          </article>
+          <article class="care-card">
+            <h3>02 / ใช้น้ำอุณหภูมิปกติ</h3>
+            <p>หลีกเลี่ยงน้ำร้อนและสารฟอกขาว เพื่อรักษาเฉดสีพาสเทลและเส้นใยธรรมชาติให้นุ่มฟูยาวนาน</p>
+          </article>
+          <article class="care-card">
+            <h3>03 / ตากในที่ร่มลมโกรก</h3>
+            <p>ตากพาดราวในที่ร่มไม่ให้แดดจัดโดยตรง ช่วยถนอมสีผ้าพิมพ์ลายและผ้าซาตินไม่ให้ซีดไว</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>ทอรัก สตูดิโอ (Torak Studio)</strong>
+        <p>สตูดิโอผ้ามินิมอลพาสเทล • เปิดบริการทุกวัน 09:00 – 19:00 น.</p>
+      </div>
+      <div class="footer-actions">
+        <div class="footer-contacts" id="footerContacts" aria-label="ช่องทางติดต่อ"></div>
+        <a class="footer-note" href="admin.html">ระบบหลังบ้าน</a>
+        <span class="footer-note">Crafted with warmth &amp; minimalism</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="drawer-backdrop" id="drawerBackdrop" hidden></div>
+
+  <div class="store-popup-backdrop" id="storePopup" hidden>
+    <div class="store-popup-card" role="dialog" aria-modal="true" aria-label="ประกาศหน้าร้าน">
+      <button type="button" class="store-popup-close" id="closeStorePopup" aria-label="ปิดป๊อปอัป">×</button>
+      <a id="storePopupLink" href="#" tabindex="-1">
+        <img id="storePopupImage" alt="" />
+      </a>
+    </div>
+  </div>
+
+  <aside class="cart-drawer" id="cartDrawer" aria-label="ตะกร้าสินค้า" hidden>
+    <div class="drawer-header">
+      <h2>ตะกร้าผ้าของคุณ</h2>
+      <button type="button" class="icon-btn" id="closeCartBtn" aria-label="ปิดตะกร้า">✕</button>
+    </div>
+
+    <div class="free-ship-box">
+      <p id="freeShipText">ซื้อเพิ่มอีก 1,200 บาท เพื่อรับสิทธิ์ส่งฟรีทั่วไทย</p>
+      <div class="progress-track">
+        <div class="progress-fill" id="freeShipBar"></div>
+      </div>
+    </div>
+
+    <div class="drawer-body" id="cartItemsContainer"></div>
+
+    <div class="drawer-footer">
+      <div class="summary-line">
+        <span>ค่าผ้า</span>
+        <strong id="subtotalText">0 บาท</strong>
+      </div>
+      <div class="summary-line">
+        <span>ค่าจัดส่ง</span>
+        <strong id="shippingText">50 บาท</strong>
+      </div>
+      <div class="summary-line total-line">
+        <span>ยอดชำระสุทธิ</span>
+        <strong id="grandTotalText">0 บาท</strong>
+      </div>
+      <button type="button" class="btn btn-primary btn-full" id="openCheckoutBtn">ดำเนินการสั่งซื้อ</button>
+    </div>
+  </aside>
+
+  <div class="modal-backdrop" id="checkoutModal" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="checkoutTitle">
+      <div class="modal-header">
+        <h2 id="checkoutTitle">ยืนยันคำสั่งซื้อผ้า</h2>
+        <button type="button" class="icon-btn" id="closeCheckoutBtn" aria-label="ปิดหน้าต่าง">✕</button>
+      </div>
+
+      <form id="checkoutForm" class="modal-form">
+        <div class="form-field">
+          <label for="customerName">ชื่อ – นามสกุลผู้รับ</label>
+          <input type="text" id="customerName" required placeholder="เช่น พิมพ์ชนก ใจดี" />
+        </div>
+        <div class="form-field">
+          <label for="customerPhone">เบอร์โทรศัพท์</label>
+          <input type="tel" id="customerPhone" required placeholder="08X-XXX-XXXX" />
+        </div>
+        <div class="form-field">
+          <label for="customerAddress">ที่อยู่สำหรับจัดส่ง</label>
+          <textarea id="customerAddress" rows="3" required placeholder="บ้านเลขที่ ถนน ตำบล อำเภอ จังหวัด รหัสไปรษณีย์"></textarea>
+        </div>
+        <div class="checkout-total-box">
+          <span>ยอดชำระทั้งหมด</span>
+          <strong id="modalGrandTotal">0 บาท</strong>
+        </div>
+        <button type="submit" class="btn btn-primary btn-full">ยืนยันการสั่งซื้อ</button>
+      </form>
+
+      <div id="orderSuccessBox" class="success-box" hidden>
+        <h3>สั่งซื้อเรียบร้อยแล้วค่ะ</h3>
+        <p id="orderSummaryText"></p>
+        <button type="button" class="btn btn-primary" id="doneOrderBtn">กลับสู่หน้าร้าน</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="published-data.js"></script>
+  <script src="store-data.js?v=5"></script>
+  <script src="script.js?v=6"></script>
+</body>
+</html>

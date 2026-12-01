@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#f6f7f4" />
+  <title>ระบบหลังบ้าน | ทอรัก สตูดิโอ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@300;400;500;600&family=Prompt:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css?v=9" />
+  <link rel="stylesheet" href="admin.css?v=6" />
+</head>
+<body class="admin-body">
+  <main class="admin-login" id="loginView">
+    <a class="admin-login-brand" href="index.html" aria-label="กลับหน้าร้าน">
+      <span class="brand-mark"></span>
+      <span><strong>ทอรัก สตูดิโอ</strong><small>TORAK STUDIO / ADMIN</small></span>
+    </a>
+    <form class="login-panel" id="adminLoginForm">
+      <span class="eyebrow">STORE MANAGEMENT</span>
+      <h1>เข้าสู่ระบบหลังบ้าน</h1>
+      <p>จัดการคำสั่งซื้อและแค็ตตาล็อกสินค้า</p>
+      <label for="adminPin">รหัสผ่าน</label>
+      <input id="adminPin" name="pin" type="password" inputmode="numeric" autocomplete="current-password" maxlength="6" required />
+      <p class="login-error" id="loginError" role="alert" hidden>รหัสผ่านไม่ถูกต้อง</p>
+      <button class="btn btn-primary btn-full" type="submit">เข้าสู่ระบบ</button>
+      <small class="local-notice">ข้อมูลที่แก้ไขจะอยู่ในเบราว์เซอร์เครื่องนี้ ต้องส่งออกไฟล์เพื่ออัปเดตเว็บ</small>
+    </form>
+    <a class="back-to-shop" href="index.html">กลับไปหน้าร้าน</a>
+  </main>
+
+  <div class="admin-app" id="adminApp" hidden>
+    <header class="admin-topbar">
+      <a class="admin-topbar-brand" href="index.html">
+        <span class="brand-mark"></span>
+        <span><strong>ทอรัก สตูดิโอ</strong><small>ระบบจัดการร้าน</small></span>
+      </a>
+      <div class="admin-topbar-actions">
+        <span class="storage-indicator"><span></span> บันทึกในเบราว์เซอร์นี้</span>
+        <a class="topbar-link" href="index.html">ดูหน้าร้าน</a>
+        <button class="logout-button" id="logoutBtn" type="button" title="ออกจากระบบ" aria-label="ออกจากระบบ">ออกจากระบบ</button>
+      </div>
+    </header>
+
+    <div class="admin-layout">
+      <aside class="admin-sidebar" aria-label="เมนูจัดการร้าน">
+        <span class="sidebar-label">จัดการร้าน</span>
+        <button class="sidebar-link active" type="button" data-view-target="overviewView"><span class="sidebar-icon">◫</span>ภาพรวม</button>
+        <button class="sidebar-link" type="button" data-view-target="ordersView"><span class="sidebar-icon">▤</span>คำสั่งซื้อ<span class="sidebar-count" id="sidebarOrderCount">0</span></button>
+        <button class="sidebar-link" type="button" data-view-target="fabricsView"><span class="sidebar-icon">▦</span>สินค้า</button>
+        <button class="sidebar-link" type="button" data-view-target="contactsView"><span class="sidebar-icon">⌕</span>ช่องทางติดต่อ</button>
+        <button class="sidebar-link" type="button" data-view-target="popupView"><span class="sidebar-icon">▧</span>รูปป๊อปอัปหน้าเว็บ</button>
+        <button class="sidebar-link" type="button" data-view-target="publishView"><span class="sidebar-icon">↑</span>เผยแพร่ข้อมูล</button>
+        <div class="sidebar-note">ร้านผ้าแฮนด์เมด<br />TORAK STUDIO</div>
+      </aside>
+
+      <main class="admin-content">
+        <section class="admin-view" id="overviewView">
+          <div class="admin-heading">
+            <div><span class="eyebrow">STORE OVERVIEW</span><h1>ภาพรวมร้าน</h1><p>สถานะคำสั่งซื้อและแค็ตตาล็อกของคุณ</p></div>
+            <span class="today-label" id="todayLabel"></span>
+          </div>
+          <div class="stat-grid">
+            <article class="stat-panel"><span>คำสั่งซื้อทั้งหมด</span><strong id="statOrders">0</strong><small>รวมทุกสถานะ</small></article>
+            <article class="stat-panel"><span>รอดำเนินการ</span><strong id="statPending">0</strong><small>รายการใหม่และกำลังเตรียม</small></article>
+            <article class="stat-panel"><span>ยอดขายสุทธิ</span><strong id="statRevenue">0 บาท</strong><small>ไม่รวมคำสั่งซื้อที่ยกเลิก</small></article>
+            <article class="stat-panel"><span>สินค้าในร้าน</span><strong id="statFabrics">0</strong><small>รายการที่แสดงหน้าร้าน</small></article>
+          </div>
+          <section class="admin-panel">
+            <div class="panel-heading"><div><span class="eyebrow">LATEST ORDERS</span><h2>คำสั่งซื้อล่าสุด</h2></div><button class="text-action" type="button" data-view-target="ordersView">ดูคำสั่งซื้อทั้งหมด <span aria-hidden="true">→</span></button></div>
+            <div class="table-scroll"><table class="admin-table"><thead><tr><th>เลขที่คำสั่งซื้อ</th><th>ลูกค้า</th><th>วันที่</th><th>ยอดรวม</th><th>สถานะ</th></tr></thead><tbody id="recentOrdersBody"></tbody></table></div>
+            <p class="table-empty" id="recentOrdersEmpty" hidden>ยังไม่มีคำสั่งซื้อ</p>
+          </section>
+        </section>
+
+        <section class="admin-view" id="ordersView" hidden>
+          <div class="admin-heading">
+            <div><span class="eyebrow">ORDER MANAGEMENT</span><h1>คำสั่งซื้อ</h1><p>ตรวจสอบข้อมูลลูกค้าและอัปเดตสถานะการจัดส่ง</p></div>
+          </div>
+          <section class="admin-panel">
+            <div class="table-toolbar">
+              <label class="search-field"><span aria-hidden="true">⌕</span><input id="orderSearch" type="search" placeholder="ค้นหาเลขที่ ชื่อ หรือเบอร์โทร" /></label>
+              <label class="filter-field"><span>สถานะ</span><select id="orderStatusFilter"><option value="all">ทั้งหมด</option><option value="ใหม่">ใหม่</option><option value="กำลังเตรียม">กำลังเตรียม</option><option value="จัดส่งแล้ว">จัดส่งแล้ว</option><option value="ยกเลิก">ยกเลิก</option></select></label>
+              <span class="result-count" id="orderResultCount">0 รายการ</span>
+            </div>
+            <div class="table-scroll"><table class="admin-table order-table"><thead><tr><th>คำสั่งซื้อ</th><th>ลูกค้า</th><th>สินค้า</th><th>ยอดสุทธิ</th><th>วันที่</th><th>สถานะ</th></tr></thead><tbody id="ordersTableBody"></tbody></table></div>
+            <p class="table-empty" id="ordersEmpty" hidden>ไม่พบคำสั่งซื้อ</p>
+          </section>
+        </section>
+
+        <section class="admin-view" id="fabricsView" hidden>
+          <div class="admin-heading">
+            <div><span class="eyebrow">FABRIC CATALOG</span><h1>สินค้า</h1><p>แก้ไขข้อมูลที่แสดงในหน้าร้านและเครื่องคำนวณราคา</p></div>
+            <button class="btn btn-primary" id="addFabricBtn" type="button"><span aria-hidden="true">＋</span> เพิ่มสินค้า</button>
+          </div>
+          <section class="admin-panel">
+            <div class="table-toolbar"><span class="result-count" id="fabricResultCount">0 รายการ</span><span class="table-hint">การแก้ไขจะแสดงบนหน้าร้านหลังรีเฟรช</span></div>
+            <div class="table-scroll"><table class="admin-table fabric-table"><thead><tr><th>สินค้า</th><th>หมวดหมู่</th><th>หน้ากว้าง</th><th>ราคา / เมตร</th><th>สี</th><th></th></tr></thead><tbody id="fabricsTableBody"></tbody></table></div>
+            <p class="table-empty" id="fabricsEmpty" hidden>ยังไม่มีสินค้าในแค็ตตาล็อก</p>
+          </section>
+        </section>
+        <section class="admin-view" id="contactsView" hidden>
+          <div class="admin-heading">
+            <div><span class="eyebrow">STORE CONTACTS</span><h1>ช่องทางติดต่อ</h1><p>ข้อมูลติดต่อที่ลูกค้าเห็นในหน้าร้าน</p></div>
+          </div>
+          <section class="admin-panel contact-settings-panel">
+            <form id="contactSettingsForm" class="contact-settings-form">
+              <label>เบอร์โทรศัพท์<input id="contactPhone" type="tel" maxlength="30" placeholder="08X-XXX-XXXX" /></label>
+              <label>LINE ID หรือลิงก์<input id="contactLine" maxlength="200" placeholder="@torakstudio หรือ https://line.me/R/ti/p/@..." /></label>
+              <label>Facebook<input id="contactFacebook" maxlength="300" placeholder="ชื่อเพจ หรือ https://facebook.com/..." /></label>
+              <label>Instagram<input id="contactInstagram" maxlength="300" placeholder="@torakstudio หรือ https://instagram.com/..." /></label>
+              <p class="form-error" id="contactFormError" role="alert" hidden></p>
+              <p class="form-success" id="contactFormSuccess" role="status" hidden>บันทึกช่องทางติดต่อแล้ว</p>
+              <div class="dialog-actions"><button class="btn btn-primary" id="saveContactsBtn" type="button" onclick="saveContacts()">บันทึกช่องทางติดต่อ</button></div>
+            </form>
+          </section>
+        </section>
+        <section class="admin-view" id="popupView" hidden>
+          <div class="admin-heading">
+            <div><span class="eyebrow">STORE POPUP</span><h1>รูปป๊อปอัปหน้าเว็บ</h1><p>เลือกรูปโปรโมชั่นหรือประกาศที่ต้องการแสดงหน้าร้าน</p></div>
+          </div>
+          <section class="admin-panel popup-settings-panel">
+            <div class="popup-settings-grid">
+              <div class="image-upload-field">
+                <label for="popupImageInput">รูปป๊อปอัป <small>รองรับไฟล์รูปภาพ ระบบย่อรูปอัตโนมัติ</small></label>
+                <input id="popupImageInput" type="file" accept="image/*" />
+                <div class="image-upload-preview popup-upload-preview" id="popupImagePreview"><span>ยังไม่ได้เลือกรูป</span></div>
+                <button class="remove-image-button" id="removePopupImage" type="button" hidden>นำรูปออก</button>
+              </div>
+              <div class="popup-options">
+                <label>ข้อความอธิบายรูป<input id="popupAlt" maxlength="120" placeholder="เช่น โปรโมชั่นผ้าใหม่ประจำเดือน" /></label>
+                <label>ลิงก์เมื่อกดรูป<input id="popupLink" maxlength="500" placeholder="https:// หรือเว้นว่างไว้" /></label>
+                <label class="popup-toggle"><input id="popupEnabled" type="checkbox" /> แสดงป๊อปอัปเมื่อเปิดหน้าร้าน</label>
+                <p class="form-error" id="popupFormError" role="alert" hidden></p>
+                <p class="form-success" id="popupFormSuccess" role="status" hidden>บันทึกป๊อปอัปแล้ว</p>
+                <button class="btn btn-primary" id="savePopupBtn" type="button">บันทึกรูปป๊อปอัป</button>
+              </div>
+            </div>
+          </section>
+        </section>
+        <section class="admin-view" id="publishView" hidden>
+          <div class="admin-heading">
+            <div><span class="eyebrow">PUBLISH STORE DATA</span><h1>เผยแพร่ข้อมูลขึ้นเว็บ</h1><p>ส่งออกข้อมูลและรูปภาพจากเบราว์เซอร์ เพื่อเผยแพร่ไปพร้อมเว็บไซต์</p></div>
+          </div>
+          <section class="admin-panel publish-settings-panel">
+            <h2>วิธีอัปเดตเว็บไซต์</h2>
+            <ol>
+              <li>กดดาวน์โหลดไฟล์ข้อมูลด้านล่าง</li>
+              <li>นำไฟล์ <code>published-data.js</code> ไปแทนไฟล์ชื่อเดียวกันในโฟลเดอร์เดียวกับ <code>index.html</code> ใน GitHub repo</li>
+              <li>Commit และ push การเปลี่ยนแปลง แล้วรอ GitHub Pages deploy ก่อนรีเฟรชหน้าเว็บ</li>
+            </ol>
+            <p class="publish-notice">GitHub ไม่เห็นข้อมูลใน localStorage ของเครื่องนี้ ต้องส่งออกไฟล์หลังแก้สินค้า/รูปทุกครั้ง แล้วอัปโหลดไฟล์ใหม่นี้เข้า repo</p>
+            <p class="publish-notice">ไฟล์นี้รวมแค็ตตาล็อกสินค้า รูปสินค้า ช่องทางติดต่อ และรูปป๊อปอัป โดยฝังรูปไว้ในไฟล์เดียว ไม่รวมคำสั่งซื้อหรือข้อมูลลูกค้า</p>
+            <p class="publish-notice">เว็บไซต์สแตติกยังเก็บคำสั่งซื้อไว้ในเบราว์เซอร์ของผู้สั่งซื้อแต่ละคน แอดมินเครื่องอื่นจะไม่เห็นคำสั่งซื้อเหล่านั้น</p>
+            <p class="form-error" id="publishFormError" role="alert" hidden></p>
+            <p class="form-success" id="publishFormSuccess" role="status" hidden>ดาวน์โหลดไฟล์แล้ว ให้นำไปแทนไฟล์เดิมใน GitHub repo แล้ว commit/push</p>
+            <button class="btn btn-primary" id="downloadPublishedDataBtn" type="button">ดาวน์โหลดข้อมูลและรูปสำหรับอัปโหลด</button>
+          </section>
+        </section>
+        <footer class="admin-footer">TORAK STUDIO <span>ระบบจัดการร้าน</span></footer>
+      </main>
+    </div>
+  </div>
+
+  <dialog class="admin-dialog" id="fabricDialog">
+    <form id="fabricForm" method="dialog">
+      <div class="dialog-heading"><div><span class="eyebrow">FABRIC DETAILS</span><h2 id="fabricDialogTitle">เพิ่มสินค้า</h2></div><button class="dialog-close" id="closeFabricDialog" type="button" aria-label="ปิด">×</button></div>
+      <input id="fabricId" type="hidden" />
+      <div class="dialog-fields">
+        <label>ชื่อสินค้า<input id="fabricName" maxlength="70" required /></label>
+        <label>ชื่อภาษาอังกฤษ<input id="fabricSub" maxlength="80" required /></label>
+        <label>หมวดหมู่<select id="fabricCategory"><option value="linen">ลินิน &amp; มัสลิน</option><option value="print">ลายพิมพ์น่ารัก</option><option value="special">เนื้อผ้าพิเศษ</option></select></label>
+        <div class="field-pair"><label>ราคา / เมตร (บาท)<input id="fabricPrice" type="number" min="1" max="100000" step="1" required /></label><label>หน้ากว้าง (ซม.)<input id="fabricWidth" type="number" min="1" max="1000" step="1" required /></label></div>
+        <label>น้ำหนัก / รายละเอียด<input id="fabricGsm" maxlength="40" placeholder="เช่น 185 GSM" required /></label>
+        <div class="image-upload-field">
+          <label for="fabricImageInput">รูปสินค้า <small>เลือกรูปจากอุปกรณ์ ระบบจะย่อรูปให้อัตโนมัติ</small></label>
+          <input id="fabricImageInput" type="file" accept="image/*" />
+          <div class="image-upload-preview" id="fabricImagePreview"><span>ยังไม่ได้เลือกรูป</span></div>
+          <button class="remove-image-button" id="removeFabricImage" type="button" hidden>นำรูปออก</button>
+        </div>
+        <label>ตัวเลือกสี <small>ใส่หนึ่งสีต่อบรรทัด รูปแบบ: ชื่อสี, #HEX</small><textarea id="fabricColors" rows="4" required placeholder="ครีมลินิน, #EFE6D8"></textarea></label>
+      </div>
+      <p class="form-error" id="fabricFormError" role="alert" hidden></p>
+      <div class="dialog-actions"><button class="btn btn-ghost" id="cancelFabricBtn" type="button">ยกเลิก</button><button class="btn btn-primary" type="submit">บันทึกสินค้า</button></div>
+    </form>
+  </dialog>
+
+  <script src="published-data.js"></script>
+  <script src="store-data.js?v=5"></script>
+  <script src="admin.js?v=5"></script>
+</body>
+</html>
